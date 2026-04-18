@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAKHRI FRAMING | Premium Art & Photo Frames</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #121212; /* Deep Charcoal Gallery Wall */
+            --header-bg: #1a1a1a;
+            --accent-gold: #c5a059; /* Metallic Gold */
+            --text-light: #e0e0e0;
+            --card-bg: #1f1f1f;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        /* Standardize Headers */
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Header Section */
+        header {
+            background-color: var(--header--bg);
+            padding: 100px 20px;
+            border-bottom: 3px solid var(--accent-gold);
+            position: relative;
+            background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+        }
+
+        header h1 {
+            font-size: 5rem;
+            margin: 0;
+            color: var(--accent-gold);
+            font-weight: 900;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-top: 10px;
+            letter-spacing: 3px;
+            color: #ccc;
+        }
+
+        /* Gallery/Selection Section */
+        .gallery-container {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-container h2 {
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        /* Expanding the Grid for More Items */
+        .frames-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 60px;
+            justify-items: center;
+        }
+
+        /* Base styling for Frame Items */
+        .frame-item {
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 300px;
+            cursor: pointer;
+        }
+
+        .frame-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* CSS Frames Logic */
+        .photo-canvas {
+            width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* 1. Royal Gilded Portrait */
+        .f-gilded {
+            border: 22px solid #af9336;
+            border-image: linear-gradient(45deg, #a17c24, #f9f295, #a17c24) 1;
+            box-shadow: 15px 15px 35px rgba(0,0,0,0.8);
+            background-image: url('https://images.unsplash.com/photo-1549416878-b9ca95e26903?auto=format&fit=crop&q=80&w=500');
+        }
+
+        /* 2. Modern Museum Black */
+        .f-museum {
+            border: 15px solid #000;
+            outline: 1px solid #333;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.7);
+            background-image: url(https://img.freepik.com/free-photo/beautiful-scenery-emerald-lake-yoho-national-park-british-columbia-canada_181624-6877.jpg?semt=ais_hybrid&w=740&q=80);
+        }
+
+        /* 3. Distressed Rustic Wood */
+        .f-rustic {
+            border: 25px solid #5c4033;
+            border-image: url('https://www.transparenttextures.com/patterns/pinstripe-brick.png') 30 stretch;
+            box-shadow: 12px 12px 25px rgba(0,0,0,0.6);
+            background-image: url(https://images.stockcake.com/public/8/c/e/8cec434d-a3f7-4072-b480-e2ba9eb2aacb_medium/vintage-photography-spread-stockcake.jpg);
+        }
+
+        /* 4. Fine Art Double Mat */
+        .f-double-mat {
+            border: 10px solid #222;
+            padding: 20px; /* Outer Mat */
+            background-color: #fff; /* Outer Mat color */
+            box-shadow: 8px 8px 20px rgba(0,0,0,0.5);
+        }
+        .f-double-mat .inner-mat {
+            width: 100%; height: 100%;
+            border: 5px solid #666; /* Inner Mat */
+            padding: 2px; /* Spacing */
+            background-color: #f0f0f0; /* Inner mat color */
+            background-image: url(https://media.istockphoto.com/id/619666548/photo/cycling-young-man.jpg?s=612x612&w=0&k=20&c=EtIcime2CjfxtNe_DE4Soi8KIuMOQIuXUm6Tlu5TM3s=);
+            background-size: cover;
+        }
+
+        /* 5. Antique Silver Filigree */
+        .f-silver {
+            border: 20px solid #b5b5b5;
+            outline: 2px solid black;
+            border-image: url(https://static.vecteezy.com/system/resources/thumbnails/072/498/978/small/a-beautiful-close-up-of-pink-and-white-daisy-flowers-with-yellow-centers-showcases-their-delicate-petals-and-fresh-bloom-photo.jpg) 30 stretch;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.8);
+            background-image: url(https://static.vecteezy.com/system/resources/thumbnails/072/498/978/small/a-beautiful-close-up-of-pink-and-white-daisy-flowers-with-yellow-centers-showcases-their-delicate-petals-and-fresh-bloom-photo.jpg);
+        }
+
+        /* 6. Deep Walnut floating */
+        .f-walnut {
+            border: 15px solid #3d2b22;
+            padding: 30px; /* Float gap */
+            background-color: rgba(255,255,255,0.05); /* Gap color */
+            box-shadow: 0 15px 40px rgba(0,0,0,0.9);
+        }
+        .f-walnut .float-photo {
+            width: 100%; height: 100%;
+            background-image: url(https://i.pinimg.com/236x/55/2a/ed/552aedd81c84c2f4a698df0df7047401.jpg);
+            background-size: cover;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.7);
+        }
+
+        /* 7. Obsidian panoramic */
+        .f-panoramic {
+            width: 100%; height: 250px; /* Special Panoramic height */
+            border: 12px solid #111;
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.7);
+            background-image: url(https://cdn.wallpapersafari.com/14/2/rBSinl.jpg);
+        }
+
+        /* 8. Copper Patina */
+        .f-copper {
+            border: 18px solid #b87333;
+            border-image: linear-gradient(45deg, #b87333, #e8b981, #b87333) 1;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.8);
+            background-image: url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=500');
+        }
+
+        .frame-label {
+            margin-top: 25px;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Contact & CTA Section */
+        .cta-section {
+            background-color: var(--header-bg);
+            padding: 100px 20px;
+            border-top: 3px solid var(--accent-gold);
+            background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .cta-section p {
+            color: #aaa;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .contact-info-block {
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #eee;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #25D366;
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-5px);
+            background-color: #1ebd5a;
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            color: #555;
+            padding: 30px 0;
+            font-size: 0.8rem;
+        }
+
+        /* Mobile Friendliness */
+        @media (max-width: 768px) {
+            header h1 { font-size: 3rem; }
+            .frames-grid { gap: 40px; }
+            .frame-item { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>FAKHRI FRAMING</h1>
+        <p>Premium Framing. Masterful Craftsmanship.</p>
+    </header>
+
+    <section class="gallery-container">
+        <h2>The Masterpiece Collection</h2>
+        <div class="frames-grid">
+            
+            <div class="frame-item">
+                <div class="photo-canvas f-gilded"></div>
+                <div class="frame-label">Imperial Gilded Gold</div>
+            </div>
+
+            <div class="frame-item">
+                <div class="photo-canvas f-museum"></div>
+                <div class="frame-label">Museum Black Minimalist</div>
+            </div>
+
+            <div class="frame-item">
+                <div class="photo-canvas f-rustic"></div>
+                <div class="frame-label">Rustic Walnut Portrait</div>
+            </div>
+
+            <div class="frame-item">
+                <div class="photo-canvas f-double-mat">
+                    <div class="inner-mat"></div>
+                </div>
+                <div class="frame-label">Fine Art Double Mat</div>
+            </div>
+
+            <div class="frame-item">
+                <div class="photo-canvas f-silver"></div>
+                <div class="frame-label">Antique Silver Filigree</div>
+            </div>
+
+            <div class="frame-item">
+                <div class="photo-canvas f-walnut">
+                    <div class="float-photo"></div>
+                </div>
+                <div class="frame-label">Floating Walnut Edge</div>
+            </div>
+
+            <div class="frame-item">
+                <div class="photo-canvas f-panoramic"></div>
+                <div class="frame-label">Panoramic Obsidian</div>
+            </div>
+
+            <div class="frame-item">
+                <div class="photo-canvas f-copper"></div>
+                <div class="frame-label">Metropolitan Copper</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Custom Sizing Available</h2>
+        <p>Connect with our masters for specialized framing solutions.</p>
+        
+        <div class="contact-info-block">
+            <strong>FAKHRI FRAMING</strong><br>
+            Phone: +91 98794 52521<br>
+            Email: giftgallery@gmail.com
+        </div>
+        
+        <a href="https://wa.me/919879452521?text=Hello Fakhri Framing, I'm interested in knowing more about your custom framing services!" class="whatsapp-btn" target="_blank">
+            Chat on WhatsApp
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Fakhri Framing. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
